@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | North Coast Boats</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">North Coast Boats</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#boats">Boats for Sale</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="boats">
+
+    <h1>Contact Us</h1>
+
+    <p>
+        Interested in one of our boats?
+        Send us an inquiry and we will be happy to help.
+    </p>
+
+    <br>
+
+    <div class="boat-card">
+
+        <form id="inquiryForm">
+
+            <label for="name">Full Name *</label><br>
+            <input type="text" id="name" name="name"
+                   required minlength="2"
+                   placeholder="Enter your name">
+            <br><br>
+
+            <label for="email">Email Address *</label><br>
+            <input type="email" id="email" name="email"
+                   required placeholder="Enter your email">
+            <br><br>
+
+            <label for="phone">Phone Number</label><br>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your phone number">
+            <br><br>
+
+            <label for="boat">Boat of Interest *</label><br>
+
+            <select id="boat" name="boat" required>
+                <option value="">Select a boat</option>
+                <option value="terhi">Terhi 475 Twin C</option>
+                <option value="nordic">Nordic 550 Cabin</option>
+                <option value="coastal">Coastal 620 Sport</option>
+            </select>
+
+            <br><br>
+
+            <label for="message">Your Message *</label><br>
+
+            <textarea id="message" name="message"
+                      rows="6" required minlength="10"
+                      placeholder="Write your inquiry here"></textarea>
+
+            <br><br>
+
+            <button type="submit" class="button">
+                Send Inquiry
+            </button>
+
+            <p id="successMessage" hidden>
+                Thank you! Your inquiry has been validated.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 North Coast Boats. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
