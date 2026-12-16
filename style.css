@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -6,150 +8,585 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f7f6;
-    color: #263b40;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background-color: #f8f6f1;
+    color: #23383d;
+    line-height: 1.6;
 }
 
-/* Header */
+img {
+    width: 100%;
+    display: block;
+}
 
-header {
-    background-color: #18343b;
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.header {
+    background-color: #142f36;
     color: white;
-    padding: 20px 8%;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-size: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
     font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #c9a875;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
 }
 
 nav a {
     color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 15px;
+    font-size: 14px;
+    transition: color 0.3s;
 }
 
 nav a:hover {
-    color: #a9d0cf;
+    color: #c9a875;
 }
 
-/* Hero section */
+/* HERO */
 
 .hero {
-    background: linear-gradient(135deg, #315c65, #18343b);
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
     color: white;
-    text-align: center;
-    padding: 100px 20px;
+    background: linear-gradient(
+        90deg,
+        rgba(13, 36, 43, 0.95),
+        rgba(13, 36, 43, 0.55)
+    ),
+    linear-gradient(135deg, #315c65, #142f36);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: #b89a6a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 22px;
 }
 
-.hero p {
-    font-size: 18px;
-    margin-bottom: 30px;
+.hero p:not(.eyebrow) {
+    max-width: 480px;
+    color: #e0e5e3;
+    margin-bottom: 28px;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .button {
     display: inline-block;
-    background-color: #c69b61;
+    background-color: #b89a6a;
     color: white;
-    padding: 12px 25px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 10px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
 }
 
 .button:hover {
-    background-color: #a77c43;
+    background-color: #96784b;
 }
 
-/* Boats section */
+/* INTRODUCTION */
 
-.boats {
-    padding: 60px 8%;
+.intro {
     text-align: center;
+    max-width: 750px;
+    margin: auto;
+    padding: 75px 25px 55px;
 }
 
-.boats h2 {
-    font-size: 32px;
-    margin-bottom: 35px;
+.intro h2,
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.intro p:not(.eyebrow) {
+    color: #697779;
+}
+
+/* BOAT LISTINGS */
+
+.boats-section {
+    padding: 55px 8% 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading > p:last-child {
+    color: #697779;
 }
 
 .boat-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 28px;
 }
 
 .boat-card {
     background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    border: 1px solid #e8e4dc;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+
+.boat-card:hover {
+    transform: translateY(-5px);
 }
 
 .boat-card img {
     width: 100%;
-    height: 210px;
+    height: 230px;
     object-fit: cover;
-    border-radius: 7px;
 }
 
-.boat-card h3 {
-    margin: 15px 0 10px;
-    font-size: 21px;
+.boat-info {
+    padding: 24px;
 }
 
-.boat-card p {
-    color: #667477;
+.category {
+    color: #a58858;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
     margin-bottom: 10px;
 }
 
-.boat-card h4 {
-    color: #315c65;
-    font-size: 20px;
+.boat-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
     margin-bottom: 10px;
 }
 
-/* Footer */
+.boat-info p:not(.category) {
+    color: #697779;
+    font-size: 13px;
+    min-height: 42px;
+}
+
+.boat-info h4 {
+    color: #173a40;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+/* CONTACT BANNER */
+
+.contact-banner {
+    background-color: #eae5da;
+    padding: 55px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.contact-banner p:not(.eyebrow) {
+    color: #697779;
+    font-size: 13px;
+}
+
+/* FOOTER */
 
 footer {
-    background-color: #18343b;
+    background-color: #142f36;
     color: white;
     text-align: center;
-    padding: 25px;
-    margin-top: 40px;
+    padding: 35px 20px;
 }
 
-/* Responsive design */
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
 
-@media (max-width: 768px) {
+footer p {
+    color: #c5d0ce;
+    font-size: 12px;
+    margin-top: 5px;
+}
 
-    header {
+/* BOAT DETAILS PAGE */
+
+.detail-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 30px 80px;
+}
+
+.back-link {
+    color: #96784b;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.detail-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+}
+
+.price {
+    text-align: right;
+}
+
+.price span {
+    display: block;
+    color: #697779;
+    font-size: 12px;
+}
+
+.price strong {
+    color: #173a40;
+    font-size: 27px;
+}
+
+/* IMAGE GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 190px 190px;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.gallery a {
+    display: block;
+    overflow: hidden;
+}
+
+.gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+.gallery a:first-child {
+    grid-row: 1 / 3;
+}
+
+/* DESCRIPTION AND SPECIFICATIONS */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.description h2,
+.specifications h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.description p:not(.eyebrow) {
+    color: #697779;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.notice {
+    background-color: #eee8dc;
+    border-left: 4px solid #b89a6a;
+    padding: 18px;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+.specifications {
+    background-color: white;
+    padding: 28px;
+    border: 1px solid #e8e4dc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 11px 5px;
+    border-bottom: 1px solid #e8e4dc;
+    font-size: 12px;
+    text-align: left;
+}
+
+th {
+    color: #697779;
+    font-weight: 500;
+}
+
+td {
+    color: #23383d;
+    font-weight: 600;
+}
+
+/* CONTACT PAGE */
+
+.contact-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 70px;
+}
+
+.contact-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.contact-intro > p:not(.eyebrow) {
+    color: #697779;
+    font-size: 14px;
+}
+
+.contact-information {
+    margin-top: 45px;
+}
+
+.contact-information h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+.contact-information p {
+    font-size: 13px;
+    color: #697779;
+    margin-bottom: 10px;
+}
+
+.form-container {
+    background-color: white;
+    padding: 35px;
+    border: 1px solid #e8e4dc;
+}
+
+.form-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.form-container > p {
+    font-size: 12px;
+    color: #697779;
+    margin: 8px 0 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #deded8;
+    background-color: #fcfbf8;
+    font-family: inherit;
+    font-size: 13px;
+    color: #23383d;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #b89a6a;
+    border-color: #b89a6a;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.success-message {
+    background-color: #e7f2e9;
+    color: #285d38;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .boat-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-layout,
+    .contact-page {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-page {
+        gap: 35px;
+    }
+
+    .contact-banner {
         flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    nav {
         gap: 15px;
     }
 
     nav a {
-        margin: 0 8px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 60px 25px;
     }
 
     .hero h1 {
-        font-size: 30px;
+        font-size: 37px;
+    }
+
+    .intro h2,
+    .section-heading h2 {
+        font-size: 28px;
     }
 
     .boat-container {
         grid-template-columns: 1fr;
+    }
+
+    .boats-section {
+        padding: 45px 20px;
+    }
+
+    .detail-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .price {
+        text-align: left;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 120px;
+    }
+
+    .gallery a:first-child {
+        grid-column: 1 / 3;
+        grid-row: 1;
+    }
+
+    .detail-page {
+        padding: 30px 18px;
+    }
+
+    .detail-heading h1 {
+        font-size: 32px;
+    }
+
+    .contact-page {
+        padding: 45px 18px;
+    }
+
+    .contact-intro h1 {
+        font-size: 35px;
+    }
+
+    .form-container {
+        padding: 22px 17px;
     }
 
 }
