@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const successMessage = document.getElementById("successMessage");
 
     // Stop if the inquiry form is not on this page
-    if (!boatSelect || !inquiryForm) {
+    if (!boatSelect || !inquiryForm) { 
         return;
     }
 
