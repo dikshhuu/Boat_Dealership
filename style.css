@@ -1,12 +1,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* GENERAL */
+/* =========================
+   GENERAL SETTINGS
+========================= */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -26,16 +32,22 @@ a {
     color: inherit;
 }
 
-/* HEADER AND LOGO */
+/* =========================
+   HEADER AND LOGO
+========================= */
 
 .header {
+    width: 100%;
+    min-height: 105px;
     background-color: #142f36;
     color: white;
-    padding: 16px 8%;
+    padding: 10px 7%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
+
+    gap: 30px;
     border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
@@ -46,21 +58,26 @@ a {
 }
 
 .brand img {
-    width: 230px;
-    height: 85px;
+    width: 180px;
+    height: 80px;
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
+    display: block;
 }
 
 nav {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 30px;
+    flex-shrink: 0;
 }
 
 nav a {
     color: white;
     font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
     transition: color 0.3s;
 }
 
@@ -68,12 +85,16 @@ nav a:hover {
     color: #c9a875;
 }
 
-/* HERO */
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
     min-height: 520px;
+
     display: flex;
     align-items: center;
+
     padding: 80px 10%;
     color: white;
 
@@ -111,18 +132,24 @@ nav a:hover {
     margin-bottom: 28px;
 }
 
-/* BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 
 .button {
     display: inline-block;
     background-color: #b89a6a;
     color: white;
+
     padding: 13px 25px;
+
     border: none;
     border-radius: 2px;
+
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
+
     cursor: pointer;
     transition: background 0.3s;
 }
@@ -131,7 +158,9 @@ nav a:hover {
     background-color: #96784b;
 }
 
-/* INTRODUCTION */
+/* =========================
+   INTRODUCTION
+========================= */
 
 .intro {
     text-align: center;
@@ -151,7 +180,9 @@ nav a:hover {
     color: #697779;
 }
 
-/* BOAT LISTINGS */
+/* =========================
+   BOATS FOR SALE
+========================= */
 
 .boats-section {
     padding: 55px 8% 90px;
@@ -175,7 +206,9 @@ nav a:hover {
 .boat-card {
     background-color: white;
     border: 1px solid #e8e4dc;
+
     box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+
     transition: transform 0.3s;
     overflow: hidden;
 }
@@ -220,11 +253,15 @@ nav a:hover {
     margin: 15px 0;
 }
 
-/* CONTACT BANNER */
+/* =========================
+   CONTACT BANNER
+========================= */
 
 .contact-banner {
     background-color: #eae5da;
+
     padding: 55px 10%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -242,7 +279,9 @@ nav a:hover {
     font-size: 13px;
 }
 
-/* DETAIL PAGES */
+/* =========================
+   BOAT DETAIL PAGES
+========================= */
 
 .detail-page {
     max-width: 1150px;
@@ -286,12 +325,16 @@ nav a:hover {
     font-size: 27px;
 }
 
-/* PHOTO GALLERY */
+/* =========================
+   BOAT PHOTO GALLERY
+========================= */
 
 .gallery {
     display: grid;
+
     grid-template-columns: 2fr 1fr;
     grid-template-rows: 190px 190px;
+
     gap: 12px;
     margin-bottom: 55px;
 }
@@ -316,7 +359,9 @@ nav a:hover {
     grid-row: 1 / 3;
 }
 
-/* DESCRIPTION AND SPECIFICATIONS */
+/* =========================
+   DESCRIPTION AND TABLE
+========================= */
 
 .detail-layout {
     display: grid;
@@ -357,7 +402,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 11px 5px;
     border-bottom: 1px solid #e8e4dc;
     font-size: 12px;
@@ -374,12 +420,16 @@ td {
     font-weight: 600;
 }
 
-/* CONTACT PAGE */
+/* =========================
+   CONTACT PAGE
+========================= */
 
 .contact-page {
     max-width: 1100px;
     margin: auto;
+
     padding: 75px 30px;
+
     display: grid;
     grid-template-columns: 1fr 1.2fr;
     gap: 70px;
@@ -412,7 +462,9 @@ td {
     margin-bottom: 10px;
 }
 
-/* INQUIRY FORM */
+/* =========================
+   INQUIRY FORM
+========================= */
 
 .form-container {
     background-color: white;
@@ -447,8 +499,10 @@ select,
 textarea {
     width: 100%;
     padding: 13px;
+
     border: 1px solid #deded8;
     background-color: #fcfbf8;
+
     font-family: inherit;
     font-size: 13px;
     color: #23383d;
@@ -477,7 +531,9 @@ textarea {
     display: none !important;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 footer {
     background-color: #142f36;
@@ -504,9 +560,30 @@ footer p {
     margin: 0 auto 12px;
 }
 
-/* TABLET */
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+
+    .header {
+        padding-left: 4%;
+        padding-right: 4%;
+        gap: 15px;
+    }
+
+    .brand img {
+        width: 155px;
+        height: 70px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
 
     .boat-container {
         grid-template-columns: repeat(2, 1fr);
@@ -520,42 +597,44 @@ footer p {
     .contact-page {
         gap: 35px;
     }
-
-    .contact-banner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .brand img {
-        width: 190px;
-        height: 75px;
-    }
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
 
 @media (max-width: 550px) {
 
     .header {
+        width: 100%;
+
         flex-direction: column;
-        gap: 12px;
+        justify-content: center;
+        align-items: center;
+
+        gap: 8px;
         padding: 12px 15px 18px;
     }
 
     .brand img {
-        width: 210px;
-        height: 85px;
-        object-position: center;
+        width: 180px;
+        height: 70px;
     }
 
     nav {
+        width: 100%;
+
+        display: flex;
         justify-content: center;
+        align-items: center;
+
         flex-wrap: wrap;
-        gap: 20px;
+        gap: 18px;
     }
 
     nav a {
-        font-size: 13px;
+        font-size: 12px;
+        white-space: nowrap;
     }
 
     .hero {
@@ -580,6 +659,15 @@ footer p {
         padding: 45px 20px;
     }
 
+    .boat-card img {
+        height: 220px;
+    }
+
+    .contact-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .detail-heading {
         flex-direction: column;
         align-items: flex-start;
@@ -587,6 +675,10 @@ footer p {
 
     .price {
         text-align: left;
+    }
+
+    .detail-heading h1 {
+        font-size: 32px;
     }
 
     .gallery {
@@ -603,10 +695,6 @@ footer p {
         padding: 30px 18px;
     }
 
-    .detail-heading h1 {
-        font-size: 32px;
-    }
-
     .contact-page {
         padding: 45px 18px;
     }
@@ -617,5 +705,9 @@ footer p {
 
     .form-container {
         padding: 22px 17px;
+    }
+
+    .specifications {
+        padding: 18px;
     }
 }
