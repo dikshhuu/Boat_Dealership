@@ -1,42 +1,48 @@
 
-// Wait until the HTML page is loaded
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Get the inquiry form elements
     const boatSelect = document.getElementById("boat");
     const inquiryForm = document.getElementById("inquiryForm");
     const successMessage = document.getElementById("successMessage");
 
-    // Check whether the inquiry form exists
+    // Stop if the inquiry form is not on this page
     if (!boatSelect || !inquiryForm) {
         return;
     }
 
-    // Read the boat selection from the URL
+    // Read the selected boat from the URL
     const urlParams = new URLSearchParams(window.location.search);
     const selectedBoat = urlParams.get("boat");
 
-    // Automatically select the requested boat
-    if (selectedBoat) {
+    // Automatically select the correct boat
+    const validBoats = ["terhi", "nordic", "coastal"];
+
+    if (validBoats.includes(selectedBoat)) {
         boatSelect.value = selectedBoat;
     }
 
-    // Handle form submission
+    // Handle inquiry form submission
     inquiryForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        // Check HTML form validation
+        // Check required fields and HTML validation
         if (!inquiryForm.checkValidity()) {
             inquiryForm.reportValidity();
             return;
         }
 
-        // Display a thank-you message
+        // Save the selected boat before resetting
+        const previousBoat = boatSelect.value;
+
+        // Show thank-you message
         successMessage.hidden = false;
 
-        // Reset the form
+        // Clear the form
         inquiryForm.reset();
+
+        // Restore the boat selection
+        boatSelect.value = previousBoat;
 
     });
 
