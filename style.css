@@ -35,17 +35,41 @@ a {
     align-items: center;
 }
 
+/* Website logo */
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
     font-weight: bold;
     letter-spacing: 1px;
+    flex-shrink: 0;
 }
 
-.logo span {
+/* Logo image */
+.logo .logo-icon {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Company name */
+.logo-wordmark {
+    display: block;
+    font-size: 20px;
+    line-height: 1.2;
+    color: white;
+}
+
+/* BOATS text */
+.logo-wordmark span {
+    display: block;
     color: #c9a875;
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 3px;
+    margin-top: 4px;
 }
 
 nav {
