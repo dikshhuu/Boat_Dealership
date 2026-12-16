@@ -1,12 +1,14 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
+/* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
- 
+
 body {
     font-family: 'DM Sans', Arial, sans-serif;
     background-color: #f8f6f1;
@@ -15,7 +17,7 @@ body {
 }
 
 img {
-    width: 100%;
+    max-width: 100%;
     display: block;
 }
 
@@ -24,32 +26,35 @@ a {
     color: inherit;
 }
 
-/* HEADER */
+/* HEADER AND LOGO */
 
 .header {
     background-color: #142f36;
     color: white;
-    padding: 22px 8%;
+    padding: 16px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 1px;
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-.logo span {
-    color: #c9a875;
-    font-size: 13px;
-    letter-spacing: 3px;
+.brand img {
+    width: 230px;
+    height: 85px;
+    object-fit: contain;
+    object-position: left center;
 }
 
 nav {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
@@ -71,12 +76,14 @@ nav a:hover {
     align-items: center;
     padding: 80px 10%;
     color: white;
-    background: linear-gradient(
-        90deg,
-        rgba(13, 36, 43, 0.95),
-        rgba(13, 36, 43, 0.55)
-    ),
-    linear-gradient(135deg, #315c65, #142f36);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13,36,43,0.96),
+            rgba(13,36,43,0.65)
+        ),
+        linear-gradient(135deg, #315c65, #142f36);
 }
 
 .hero-content {
@@ -168,7 +175,7 @@ nav a:hover {
 .boat-card {
     background-color: white;
     border: 1px solid #e8e4dc;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
     transition: transform 0.3s;
     overflow: hidden;
 }
@@ -235,27 +242,7 @@ nav a:hover {
     font-size: 13px;
 }
 
-/* FOOTER */
-
-footer {
-    background-color: #142f36;
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
-}
-
-footer h3 {
-    font-family: 'Playfair Display', serif;
-    margin-bottom: 8px;
-}
-
-footer p {
-    color: #c5d0ce;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-/* BOAT DETAILS PAGE */
+/* DETAIL PAGES */
 
 .detail-page {
     max-width: 1150px;
@@ -299,7 +286,7 @@ footer p {
     font-size: 27px;
 }
 
-/* IMAGE GALLERY */
+/* PHOTO GALLERY */
 
 .gallery {
     display: grid;
@@ -425,6 +412,8 @@ td {
     margin-bottom: 10px;
 }
 
+/* INQUIRY FORM */
+
 .form-container {
     background-color: white;
     padding: 35px;
@@ -488,7 +477,34 @@ textarea {
     display: none !important;
 }
 
-/* RESPONSIVE DESIGN */
+/* FOOTER */
+
+footer {
+    background-color: #142f36;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #c5d0ce;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.footer-icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+/* TABLET */
 
 @media (max-width: 800px) {
 
@@ -510,22 +526,36 @@ textarea {
         align-items: flex-start;
     }
 
+    .brand img {
+        width: 190px;
+        height: 75px;
+    }
 }
+
+/* MOBILE */
 
 @media (max-width: 550px) {
 
     .header {
         flex-direction: column;
-        gap: 18px;
-        padding: 20px;
+        gap: 12px;
+        padding: 12px 15px 18px;
+    }
+
+    .brand img {
+        width: 210px;
+        height: 85px;
+        object-position: center;
     }
 
     nav {
-        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
     }
 
     nav a {
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .hero {
@@ -588,5 +618,4 @@ textarea {
     .form-container {
         padding: 22px 17px;
     }
-
 }
